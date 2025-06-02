@@ -1,0 +1,32 @@
+@import "tailwindcss";
+body {
+  background: #030729;
+  color: white;
+}
+.rgba-col {
+  background-color: rgba(49, 62, 191, 1); /* bright blue */
+  /* color: rgba(23, 29, 89, 1); dark navy blue */
+}
+.line {
+  border: 2px solid transparent;
+  border-image: linear-gradient(
+    to left,
+    rgba(255, 255, 55, 0),
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0)
+  );
+  /* border-image-slice: 1; */
+}
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    rgba(49, 62, 191, 1),
+    rgba(23, 29, 89, 1)
+  );
+}
+.btn-style {
+  background-color: #313ebe;
+  padding: 10px 5px;
+  border-radius: 10px;
+  cursor: pointer;
+}

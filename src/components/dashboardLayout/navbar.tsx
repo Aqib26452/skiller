@@ -1,0 +1,39 @@
+import Image from "next/image";
+import React from "react";
+import { RiHome5Line } from "react-icons/ri";
+
+const Navbar = () => {
+  return (
+    <div className="h-[60px] flex items-center  p-7 mt-3">
+      <div className="flex justify-between w-full">
+        <h1 className="text-[24px] font-semibold">
+          Heading 5 → Congratulations John! 🎉
+        </h1>
+        <div className="flex items-center gap-5">
+          <div className="bg-[#1C1F3E] p-2 rounded-2xl">
+            {" "}
+            <Image
+              src={"/assets/dashboard/bell.png"}
+              priority
+              alt="Logo"
+              width={24}
+              height={24}
+              className=""
+            />
+          </div>
+          <Image
+            src={"/assets/dashboard/profile.png"}
+            priority
+            alt="Logo"
+            width={54}
+            height={54}
+            className=""
+          />
+        </div>
+      </div>
+      <div className=""></div>
+    </div>
+  );
+};
+
+export default Navbar;

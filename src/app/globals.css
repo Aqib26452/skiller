@@ -1,26 +1,43 @@
 @import "tailwindcss";
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+</style>
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
+  font-family: "Roboto", sans-serif;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+:root {
+  --background: #030729;
+  --foreground: white;
+}
+
+
+
+.rgba-col {
+  background-color: rgba(49, 62, 191, 1); /* bright blue */
+  /* color: rgba(23, 29, 89, 1); dark navy blue — commented out */
+}
+
+.line {
+  border: 2px solid transparent;
+  border-image: linear-gradient(
+    to left,
+    rgba(255, 255, 55, 0),
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0)
+  );
+  border-image-slice: 1;
+}
+
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    rgba(49, 62, 191, 1),
+    rgba(23, 29, 89, 1)
+  );
 }

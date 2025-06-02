@@ -22,6 +22,20 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/components/dashboard.tsx",
+    "src/app/dashboard/page.tsx",
+    "src/app/dashboard/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/layout.tsx",
+    "src/components/dashboardLayout/sidebar.tsx",
+    "src/components/dashboardLayout/navbar.tsx",
+    "src/components/dashboard/dashboardFirst.js",
+    "src/app/dashboard/CMS/page.tsx"
+  ],
   "exclude": ["node_modules"]
 }

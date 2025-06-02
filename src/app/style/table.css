@@ -1,0 +1,101 @@
+.custom-ant-table .ant-table {
+  border: none !important;
+}
+
+.custom-ant-table .ant-table-container {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.custom-ant-table .ant-table-content {
+  border-top: none !important;
+  border-left: none !important;
+}
+
+.custom-ant-table .ant-table-cell {
+  border-right: none !important;
+  border-left: none !important;
+  border-top: none !important;
+}
+
+.custom-ant-table .ant-table-thead > tr > th {
+  border: none !important;
+  background-color: #494c65 !important;
+  color: white !important;
+}
+
+.custom-ant-table .ant-table-tbody > tr > td {
+  border-top: none !important;
+  border-bottom: 1px solid #444 !important;
+  background-color: #1c1f3e !important;
+  color: white !important;
+}
+
+.custom-ant-table .ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+
+/* style/table.css or global stylesheet */
+
+.dark-modal .ant-modal-content {
+  background: linear-gradient(135deg, #1e2a78, #1f2455);
+  border-radius: 16px;
+  padding: 24px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dark-modal .ant-modal-header,
+.dark-modal .ant-modal-footer {
+  background-color: transparent;
+  border: none;
+}
+
+.dark-modal .ant-modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+}
+
+.dark-modal input {
+  background: white;
+  color: #1f2937;
+  border-radius: 8px;
+  padding: 8px 12px;
+  width: 100%;
+  margin-bottom: 12px;
+  border: none;
+  font-weight: 500;
+}
+
+.dark-modal input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #6366f1;
+}
+
+.dark-modal .button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.dark-modal .btn-delete {
+  background-color: transparent;
+  border: 2px solid #f87171;
+  color: #f87171;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dark-modal .btn-read {
+  background-color: #6366f1;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
