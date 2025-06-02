@@ -129,7 +129,7 @@ export default function CMS() {
           ))}
         </div>
 
-        {/* Render active component */}
+        {/* Render Active component */}
         {/* <div>{ActiveComponent && <ActiveComponent />}</div> */}
       </div>
 
