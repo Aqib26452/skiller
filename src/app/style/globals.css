@@ -4,7 +4,7 @@ body {
   color: white;
 }
 .rgba-col {
-  background-color: rgba(49, 62, 191, 1); /* bright blue */
+  background-color: rgba(49, 62, 191, 1);
   /* color: rgba(23, 29, 89, 1); dark navy blue */
 }
 .line {

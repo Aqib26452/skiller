@@ -110,22 +110,19 @@ export default function CMS() {
       </div>
       <div>
         {/* Tabs */}
-        <div className="flex gap-3 mt-10 border-1 rounded-[10px] h-[40px] border-gray-200 max-w-[535px] justify-between ">
+        <div className="flex flex-wrap sm:flex-nowrap gap-2 mt-10 border rounded-[10px] border-gray-200 max-w-[535px]">
           {tabs.map((tab) => (
-            <Button
+            <button
               key={tab}
-              style={{
-                backgroundColor: activeTab === tab ? "#7C7E90" : "transparent",
-                color: "#fff",
-                border: activeTab === tab ? "none" : "none",
-                width: "100%",
-                height: "100%",
-                borderRadius: "10px",
-              }}
+              className={`
+        text-white font-medium h-10 rounded-[10px]
+        sm:flex-1 w-[calc(50%-4px)] sm:w-auto
+        ${activeTab === tab ? "bg-[#7C7E90]" : "bg-transparent"}
+      `}
               onClick={() => setActiveTab(tab)}
             >
               {tab}
-            </Button>
+            </button>
           ))}
         </div>
 
@@ -142,7 +139,7 @@ export default function CMS() {
       </div>
       <div
         onClick={() => router.push("/dashboard/CMS/cms-screen2")}
-        className="flex justify-between items-center px-12 h-[64px] bg-[#1C1F3E] rounded-[10px] mt-10 cursor-pointer"
+        className="flex justify-between items-center sm:px-12 h-[64px] bg-[#1C1F3E] rounded-[10px] mt-10 cursor-pointer"
       >
         <h1 className="text-[18px] font-semibold">
           {" "}
@@ -152,10 +149,15 @@ export default function CMS() {
       </div>
 
       <h2 className="text-lg font-semibold mt-10 mb-7">Subscribers</h2>
-      <CustomTable columns={columns} data={data} className="custom-ant-table" />
-
-      <div className="text-center text-blue-400 mt- cursor-pointer">
-        View All
+      <div className="responsive-scroll">
+        <CustomTable
+          columns={columns}
+          data={data}
+          className="custom-ant-table "
+        />
+        <div className="text-center text-blue-400 mt- cursor-pointer">
+          View All
+        </div>
       </div>
     </div>
   );

@@ -117,7 +117,7 @@ export default function Payment() {
   ];
 
   return (
-    <div className="p-4 text-white min-h-[calc(100vh-100px)]  space-y-6 ">
+    <div className="p-4 text-white min-h-[calc(100vh-120px)]  space-y-6 ">
       <div className="flex items-center gap-2 text-[24px] font-semibold">
         <IoMdArrowRoundBack
           className="text-[30px] cursor-pointer"
@@ -159,7 +159,7 @@ export default function Payment() {
         </div>
 
         {/* Line Chart */}
-        <div className="w-full max-w-[400px] bg-[#151838] p-4 rounded-xl shadow">
+        <div className="w-full lg:max-w-[400px] bg-[#151838] p-4 rounded-xl shadow">
           <h3 className="text-lg mb-2">Daily Earnings</h3>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={lineData}>
@@ -190,13 +190,16 @@ export default function Payment() {
       {/* Table Section */}
       <div className="bg-transparent p-4 rounded-md mt-6">
         <h3 className="text-lg font-semibold mb-4">Recent Payments</h3>
-        <CustomTable
-          columns={columns}
-          data={initialData}
-          className="custom-ant-table text-white"
-        />
-        <div className="text-center mt-4">
-          <button className="text-cyan-400 hover:underline">View All</button>
+
+        <div className="responsive-scroll">
+          <CustomTable
+            columns={columns}
+            data={initialData}
+            className="custom-ant-table text-white"
+          />
+          <div className="text-center text-blue-400 mt- cursor-pointer">
+            View All
+          </div>
         </div>
       </div>
 

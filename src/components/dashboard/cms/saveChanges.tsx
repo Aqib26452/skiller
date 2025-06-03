@@ -35,28 +35,25 @@ const SaveChanges = () => {
       </div>
 
       <div>
-        <div className="flex gap-3 mt-10 border rounded-[10px] h-[40px] border-gray-200 max-w-[535px] justify-between">
+        <div className="flex flex-wrap sm:flex-nowrap gap-2 mt-10 border rounded-[10px] border-gray-200 max-w-[535px]">
           {tabs.map((tab) => (
-            <Button
+            <button
               key={tab}
-              style={{
-                backgroundColor: activeTab === tab ? "#7C7E90" : "transparent",
-                color: "#fff",
-                border: "none",
-                width: "100%",
-                height: "100%",
-                borderRadius: "10px",
-              }}
+              className={`
+        text-white font-medium h-10 rounded-[10px]
+        sm:flex-1 w-[calc(50%-4px)] sm:w-auto
+        ${activeTab === tab ? "bg-[#7C7E90]" : "bg-transparent"}
+      `}
               onClick={() => setActiveTab(tab)}
             >
               {tab}
-            </Button>
+            </button>
           ))}
         </div>
 
         <h1 className="text-[18px] font-semibold mt-10">Update Content</h1>
 
-        <div className="flex mt-14 gap-5 items-center">
+        <div className="flex sm:flex-row flex-col mt-14 gap-5 items-center">
           <div className="w-full">
             <div className="w-full">
               <p className="text-[16px]">Title</p>
@@ -93,10 +90,7 @@ const SaveChanges = () => {
                 >
                   <div className="text-center text-gray-500">
                     <MdOutlineCloudDownload className="mx-auto mt-2 text-2xl" />
-                    <p className="text-[16px] mt-2">
-                      Choose a file or drag & drop it here JPEG, PNG, PDG, and
-                      MP4
-                    </p>
+                    <p className="text-[16px] mt-2">Choose a vedio MP4</p>
                   </div>
                   <input
                     id="file"

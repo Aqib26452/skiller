@@ -23,7 +23,7 @@ export default function Skills() {
         />{" "}
         Skills
       </div>
-      <div className="mt-14 flex justify-between">
+      <div className=" flex xl:justify-between justify-around  flex-wrap sm:gap-5 gap-1 mt-14">
         <div className="max-w-[168px] w-full">
           <Image
             src="/assets/dashboard/dribbling.png"
@@ -43,7 +43,7 @@ export default function Skills() {
             alt="picture"
           />
           <h2 className="text-[24px] font-semibold text-center mt-2">
-            Dribbling
+            Shooting
           </h2>
         </div>
         <div className="max-w-[168px] w-full">
@@ -54,7 +54,7 @@ export default function Skills() {
             alt="picture"
           />
           <h2 className="text-[24px] font-semibold text-center mt-2">
-            Dribbling
+            Passing
           </h2>
         </div>
         <div className="max-w-[168px] w-full">
@@ -65,7 +65,7 @@ export default function Skills() {
             alt="picture"
           />
           <h2 className="text-[24px] font-semibold text-center mt-2">
-            Dribbling
+            Defending
           </h2>
         </div>
         <div className="max-w-[168px] w-full">
@@ -76,7 +76,7 @@ export default function Skills() {
             alt="picture"
           />
           <h2 className="text-[24px] font-semibold text-center mt-2">
-            Dribbling
+            Goal Keeper
           </h2>
         </div>
       </div>

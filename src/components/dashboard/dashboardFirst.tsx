@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import { FaUsers } from "react-icons/fa";
 import { FaFilePdf } from "react-icons/fa6";
+import { PiDotsThreeOutlineVerticalFill } from "react-icons/pi";
 
 // Sample data
 const revenueData = [
@@ -30,7 +31,7 @@ const revenueData = [
 
 const totalIncomeData = [
   { month: "Jan", value: 120 },
-  { month: "Feb", value: 160 },
+  { month: "Feb", value: 150 },
   { month: "Mar", value: 200 },
   { month: "Apr", value: 300 },
   { month: "May", value: 240 },
@@ -39,7 +40,7 @@ const totalIncomeData = [
 ];
 
 const dailyJoiningData = [
-  { day: "Sat", value: 400 },
+  { day: "Sat", value: 200 },
   { day: "Sun", value: 600 },
   { day: "Mon", value: 800 },
   { day: "Tue", value: 700 },
@@ -55,7 +56,6 @@ const subscriptionData = [
   { day: "Wed", today: 1600, overall: 1200 },
   { day: "Thu", today: 1800, overall: 1700 },
   { day: "Fri", today: 1900, overall: 1600 },
-  { day: "Sat", today: 1700, overall: 1400 },
 ];
 
 export default function Dashboard() {
@@ -63,15 +63,27 @@ export default function Dashboard() {
     <div className="p-4  text-white min-h-screen space-y-6">
       {/* Top Section */}
       <div className="flex flex-col lg:flex-row gap-4">
-        <div className="flex-1 bg-[#1e293b] p-4 rounded-xl shadow-md">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-semibold">Total Revenue</h2>
-            <span className="text-cyan-400">$450.6k</span>
+        <div className="flex-1 bg-[#151838] p-4 rounded-xl shadow-md">
+          <div className="flex  items-center mb-4 ml-10 gap-10">
+            <h2 className="text-lg ">Total Revenue</h2>
+            <span className="text-[#05AED6]">$450.6k</span>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={revenueData}>
-              <XAxis dataKey="month" />
-              <YAxis />
+              <XAxis
+                dataKey="month"
+                tick={{
+                  fill: "#ffffff",
+                  dy: 15,
+                }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                tick={{ fill: "#ffffff" }}
+                axisLine={false}
+                tickLine={false}
+              />
               <Tooltip />
               <Bar
                 dataKey="today"
@@ -87,10 +99,15 @@ export default function Dashboard() {
               />
             </BarChart>
           </ResponsiveContainer>
+          <div className="flex  items-center mb-4 ml-10 gap-10">
+            <h2 className="text-[12px] text-[#05AED6] mx-auto mt-3">
+              Monthly Chart
+            </h2>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 w-full lg:w-[467px] text-[26px]">
-          <div className="bg-[#1e293b] p-6 text-center rounded-xl shadow-md flex-1">
+          <div className="bg-[#151838] p-6 text-center rounded-xl shadow-md flex-1">
             <div className="flex justify-center gap-3">
               {" "}
               <p>Total Users</p>
@@ -107,15 +124,15 @@ export default function Dashboard() {
 
       {/* Middle Section */}
       <div className="flex flex-col xl:flex-row gap-4">
-        <div className="flex-1 bg-[#1e293b] p-4 rounded-xl shadow-md">
+        <div className="flex-1 bg-[#151838] p-4 rounded-xl shadow-md w-full">
           <div className="flex justify-between mb-4">
             <p>Total Income</p>
             <span className="text-green-400">$459.10k ▲42.9%</span>
           </div>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={totalIncomeData}>
-              <XAxis dataKey="month" />
-              <YAxis />
+              <XAxis dataKey="month" tick={{ fill: "#ffffff" }} />
+              {/* <YAxis tick={{ fill: "#ffffff" }} /> */}
               <Tooltip />
               <Line
                 type="monotone"
@@ -127,96 +144,160 @@ export default function Dashboard() {
           </ResponsiveContainer>
         </div>
 
-        <div className="max-w-[285px] w-full  sm:w-auto bg-[#1e293b] p-6 text-center rounded-xl shadow-md">
-          <p>New Users Ratio</p>
-          <PieChart width={250} height={200}>
-            <Pie
-              data={[
-                { name: "Growth", value: 78 },
-                { name: "Other", value: 22 },
-              ]}
-              cx="50%"
-              cy="50%"
-              innerRadius={50}
-              outerRadius={70}
-              fill="#8884d8"
-              dataKey="value"
-            >
-              <Cell key="growth" fill="#6366f1" />
-              <Cell key="other" fill="#334155" />
-            </Pie>
-          </PieChart>
-          <h2 className="text-xl font-bold mt-2">78% Growth</h2>
-        </div>
+        <div className="flex sm:flex-row flex-col gap-4">
+          <div className="xl:w-[285px] !w-full sm:w-auto bg-[#151838] p-6 text-center rounded-xl shadow-md">
+            <p>New Users Ratio</p>
+            <ResponsiveContainer width="100%" height={200}>
+              <PieChart>
+                <Pie
+                  data={[
+                    { name: "Growth", value: 78 },
+                    { name: "Other", value: 22 },
+                  ]}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={70}
+                  fill="#8884d8"
+                  dataKey="value"
+                >
+                  <Cell key="growth" fill="#6366f1" />
+                  <Cell key="other" fill="#334155" />
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+            <h2 className="text-xl font-bold mt-2">78% Growth</h2>
+          </div>
 
-        <div className="flex-1 max-w-[350px] w-full  bg-[#1e293b] p-4 rounded-xl shadow-md">
-          <p>Daily Joining</p>
-          <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={dailyJoiningData}>
-              <XAxis dataKey="day" />
-              <YAxis />
-              <Tooltip />
-              <Line
-                type="monotone"
-                dataKey="value"
-                stroke="#06b6d4"
-                strokeWidth={2}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-          <p className="mt-2 text-sm text-gray-400">
-            30% better compared to last week
-          </p>
+          <div className="xl:w-[350px] w-full bg-[#151838] p-4 rounded-xl shadow-md">
+            <p>Daily Joining</p>
+            <ResponsiveContainer width="100%" height={200}>
+              <LineChart data={dailyJoiningData}>
+                <XAxis
+                  dataKey="day"
+                  tick={{
+                    fill: "#ffffff",
+                  }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="value"
+                  stroke="#06b6d4"
+                  strokeWidth={2}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+            <div className="flex items-center gap-3 justify-center mt-2">
+              <h2 className="text-[20px] font-bold"> 30% </h2>
+              <p className="text-[12px] ">
+                performance is 30% <br />
+                better compare to last Week
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Bottom Section */}
-      <div className="flex flex-col lg:flex-row gap-4">
-        <div className="flex-1 bg-[#1e293b] py-6 rounded-xl shadow-md px-10">
-          <h2 className="text-[18px] font-semibold">Activity Timeline</h2>
-          <p className="mt-5 text-[15px]">12 Invoices have been paid</p>
-          <p className="text-[15px] text-gray-400 mt-3">
-            Invoices have been paid to the company
-          </p>
-          <div className=" text-gray-500 bg-white w-fit px-4 py-2 mt-2 rounded flex items-center gap-2">
-            <FaFilePdf className="text-red-500" />
-            invoices.pdf
+      <div className="flex flex-col xl:flex-row gap-4">
+        <div className="flex-1 bg-[#151838] py-6 rounded-xl shadow-md px-10">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[18px] font-semibold">Activity Timeline</h2>
+            <PiDotsThreeOutlineVerticalFill className="w-6 h-6 cursor-pointer" />
           </div>
-          <p className="text-xs text-right text-gray-500 mt-1">12 min ago</p>
+          <div className="flex gap-1 items-center mt-2">
+            <div className="h-[150px] bg-[#737688] w-[2px] "></div>
+            <div className="flex gap-5">
+              <div className="bg-white w-[20px] h-[20px] flex justify-center items-center rounded-full">
+                <div className="w-[12px] h-[12px] rounded-full bg-blue-500"></div>
+              </div>{" "}
+              <div className="">
+                {" "}
+                <p className=" text-[15px]">12 Invoices have been paid</p>
+                <p className="text-[15px] text-gray-400 mt-3">
+                  Invoices have been paid to the company
+                </p>
+                <div className="cursor-pointer text-gray-500 bg-white w-fit px-4 py-2 mt-2 rounded flex items-center gap-2">
+                  <FaFilePdf className="text-red-500" />
+                  invoices.pdf
+                </div>
+                <p className="text-xs text-right  mt-1">12 min ago</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="w-full md:w-[285px] bg-[#1e293b] p-4 rounded-xl shadow-md">
-          <p>Revenue</p>
-          <h2 className="text-2xl  mb-2">425k</h2>
-          <ResponsiveContainer width="100%" height={150}>
-            <BarChart
-              data={[
-                { day: "M", value: 10 },
-                { day: "T", value: 12 },
-                { day: "W", value: 15 },
-                { day: "T", value: 20 },
-                { day: "F", value: 25 },
-              ]}
-            >
-              <XAxis dataKey="day" />
-              <YAxis />
-              <Bar dataKey="value" fill="#6366f1" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="flex-1 max-w-[350px] bg-[#1e293b] p-4 rounded-xl shadow-md">
-          <p>Total Subscriptions</p>
-          <h2 className="text-2xl font-bold">276k</h2>
-          <ResponsiveContainer width="100%" height={150}>
-            <BarChart data={subscriptionData}>
-              <XAxis dataKey="day" />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="today" fill="#06b6d4" />
-              <Bar dataKey="overall" fill="#10b981" />
-            </BarChart>
-          </ResponsiveContainer>
+        <div className="flex sm:flex-row flex-col gap-4">
+          {" "}
+          <div className="w-full xl:w-[285px] bg-[#151838] p-4 rounded-xl shadow-md">
+            <p>Revenue</p>
+            <h2 className="text-2xl font-bold  mb-2">425k</h2>
+            <ResponsiveContainer width="100%" height={150}>
+              <BarChart
+                data={[
+                  { day: "M", value: 10 },
+                  { day: "T", value: 12 },
+                  { day: "W", value: 15 },
+                  { day: "T", value: 20 },
+                  { day: "F", value: 25 },
+                ]}
+              >
+                <XAxis
+                  dataKey="day"
+                  tick={{
+                    fill: "#ffffff",
+                    dy: 15,
+                  }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                {/* <YAxis /> */}
+                <Bar dataKey="value" fill="#6366f1" radius={[10, 10, 10, 10]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="xl:w-[350px] w-full  bg-[#151838] p-2 rounded-xl shadow-md">
+            <div className="flex flex-col items-end text-start">
+              {" "}
+              <p className="">Total Subscriptions</p>
+              <h2 className="text-2xl font-bold mr-19">276k</h2>
+            </div>
+            <ResponsiveContainer width="100%" height={150}>
+              <BarChart data={subscriptionData}>
+                <XAxis
+                  dataKey="day"
+                  tick={{
+                    fill: "#ffffff",
+                    dy: 15, // pushes the text down like margin-top
+                  }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: "#ffffff" }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip />
+                <Bar
+                  dataKey="today"
+                  fill="#06b6d4"
+                  barSize={10}
+                  radius={[10, 10, 10, 10]}
+                />
+                <Bar
+                  dataKey="overall"
+                  fill="#10b981"
+                  barSize={10}
+                  radius={[10, 10, 10, 10]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
     </div>
