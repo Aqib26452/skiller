@@ -85,7 +85,7 @@ export default function UserDetails() {
           <div className="relative w-[115px] h-[115px]">
             <Image
               alt="Player Profile"
-              src={imagePreview}
+              src={"/assets/dashboard/userProfile.png"}
               fill
               className="rounded-full object-cover border-2 border-gray-500"
             />

@@ -116,6 +116,7 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }: SidebarProps) => {
               alt="Logo"
               width={197}
               height={64}
+              className="object-cover"
             />
             <div className="w-[180px] h-[1px] line bg-white rounded"></div>
           </div>

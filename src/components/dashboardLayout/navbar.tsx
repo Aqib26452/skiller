@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { RiHome5Line } from "react-icons/ri";
+import { FaBell } from "react-icons/fa";
 
 const Navbar = () => {
   return (
@@ -12,22 +13,15 @@ const Navbar = () => {
         <div className="flex items-center gap-5">
           <div className="bg-[#1C1F3E] p-2 rounded-2xl">
             {" "}
-            <Image
-              src={"/assets/dashboard/bell.png"}
-              priority
-              alt="Logo"
-              width={24}
-              height={24}
-              className="object-cover"
-            />
+            <FaBell className="text-[#2E3BB7] w-6 h-6" />
           </div>
           <Image
-            src={"/assets/dashboard/profile.png"}
+            src={"/assets/dashboard/userProfile.png"}
             priority
             alt="Logo"
-            width={54}
-            height={54}
-            className=""
+            width={44}
+            height={544}
+            className="object-cover"
           />
         </div>
       </div>
