@@ -10,6 +10,7 @@ import cms from "../../../public/assets/icons/cmsicon2.png";
 import wallet from "../../../public/assets/icons/payment.png";
 import setting from "../../../public/assets/icons/setting.png";
 import logout from "../../../public/assets/icons/logout.svg";
+import { FiMenu, FiX } from "react-icons/fi";
 
 // Define types
 type SidebarItem = {
@@ -18,13 +19,17 @@ type SidebarItem = {
   activeIcon?: any;
   inactiveIcon?: any;
 };
+type SidebarProps = {
+  isSidebarOpen: boolean;
+  toggleSidebar: () => void;
+};
 
 type SidebarSection = {
   section: string;
   items: SidebarItem[];
 };
 
-const Sidebar = () => {
+const Sidebar = ({ isSidebarOpen, toggleSidebar }: SidebarProps) => {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -92,9 +97,16 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="fixed left-0 top-0 z-50 h-full w-60 p-5 rgba-col shadow-xl transition-all duration-300 rounded-[20px] ">
+    <aside className=" h-full w-[245px] gradient-bg p-5 shadow-xl z-50 transition-all duration-300 rounded-[20px] relative">
       <div className="flex flex-col justify-between h-full">
-        {/* Top Section (Logo + Main Menu Items) */}
+        {/* Toggle button (always visible on mobile, top-left) */}
+        <button
+          className="absolute top-4 left-4 text-white lg:hidden"
+          onClick={toggleSidebar}
+        >
+          {isSidebarOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+        </button>
+
         <div>
           {/* Logo */}
           <div className="flex flex-col justify-center items-center gap-4 my-6">

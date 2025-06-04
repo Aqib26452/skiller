@@ -21,6 +21,8 @@ interface ButtonProps {
   loading?: boolean;
   imgWidth?: number;
   imgHeight?: number;
+  showAlert?: boolean;
+  alertMessage?: string;
 }
 
 // 2. Add types to props
@@ -41,6 +43,8 @@ const Button: React.FC<ButtonProps> = ({
   padding,
   imgWidth,
   imgHeight,
+  showAlert = false,
+  alertMessage = "Button clicked!",
 }) => {
   const buttonStyle = {
     minHeight,
@@ -53,14 +57,21 @@ const Button: React.FC<ButtonProps> = ({
   };
 
   const isDisabled = loading || disabled;
-
+  const handleClick = () => {
+    if (onClick) {
+      onClick();
+    }
+    if (showAlert) {
+      alert(alertMessage);
+    }
+  };
   return (
     <button
       className={`min-w-24 cursor-pointer text-base font-medium transition capitalize duration-150 ease-in-out rounded-[10px] bg-[#313EBE] text-white ${
         loading && "!cursor-not-allowed"
       } ${className}`}
       style={buttonStyle}
-      onClick={onClick}
+      onClick={handleClick}
       disabled={isDisabled}
     >
       {img && (

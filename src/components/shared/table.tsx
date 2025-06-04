@@ -8,7 +8,7 @@ type Props = {
 
 export default function CustomTable({ columns, data, className }: Props) {
   return (
-    <div className="bg-[#1E2344] p-4 rounded-md mt-6">
+    <div className=" p-4 rounded-md mt-6">
       <Table
         columns={columns}
         dataSource={data}

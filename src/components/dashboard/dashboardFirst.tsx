@@ -123,8 +123,8 @@ export default function Dashboard() {
       </div>
 
       {/* Middle Section */}
-      <div className="flex flex-col xl:flex-row gap-4">
-        <div className="flex-1 bg-[#151838] p-4 rounded-xl shadow-md w-full">
+      <div className="flex flex-col xl:flex-row gap-4 ">
+        <div className="flex-1 bg-[#151838] py-6 rounded-xl shadow-md px-10 w-full ">
           <div className="flex justify-between mb-4">
             <p>Total Income</p>
             <span className="text-green-400">$459.10k ▲42.9%</span>
@@ -144,8 +144,8 @@ export default function Dashboard() {
           </ResponsiveContainer>
         </div>
 
-        <div className="flex sm:flex-row flex-col gap-4">
-          <div className="xl:w-[285px] !w-full sm:w-auto bg-[#151838] p-6 text-center rounded-xl shadow-md">
+        <div className=" flex sm:flex-row flex-col gap-4">
+          <div className="w-full xl:w-[285px] bg-[#151838] p-4 rounded-xl shadow-md">
             <p>New Users Ratio</p>
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -166,10 +166,10 @@ export default function Dashboard() {
                 </Pie>
               </PieChart>
             </ResponsiveContainer>
-            <h2 className="text-xl font-bold mt-2">78% Growth</h2>
+            <h2 className="text-xl font-bold mt-2 text-center">78% Growth</h2>
           </div>
 
-          <div className="xl:w-[350px] w-full bg-[#151838] p-4 rounded-xl shadow-md">
+          <div className="xl:w-[350px] w-full bg-[#151838] p-2 rounded-xl shadow-md">
             <p>Daily Joining</p>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={dailyJoiningData}>
@@ -204,7 +204,7 @@ export default function Dashboard() {
 
       {/* Bottom Section */}
       <div className="flex flex-col xl:flex-row gap-4">
-        <div className="flex-1 bg-[#151838] py-6 rounded-xl shadow-md px-10">
+        <div className="flex-1 bg-[#151838] py-6 rounded-xl shadow-md px-10 w-full ">
           <div className="flex items-center justify-between">
             <h2 className="text-[18px] font-semibold">Activity Timeline</h2>
             <PiDotsThreeOutlineVerticalFill className="w-6 h-6 cursor-pointer" />

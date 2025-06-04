@@ -6,7 +6,7 @@ import Defenders from "../../../app/dashboard/CMS/defender/page";
 import GoalKeepers from "../../../app/dashboard/CMS/goalkeeper/goalkeeper";
 import { useRouter } from "next/navigation";
 import { IoMdArrowRoundBack } from "react-icons/io";
-import { Button } from "antd";
+import { IoAddCircleOutline } from "react-icons/io5";
 import Buttons from "@/components/shared/button";
 import { IoChevronForward } from "react-icons/io5";
 import Image from "next/image";
@@ -38,13 +38,12 @@ const Cms2 = () => {
           />{" "}
           Training Plans
         </div>
-        <div className="w-[200px] ">
-          {" "}
-          <Buttons
-            text="Add"
-            className="py-3 w-full"
-            onClick={handleNavigate}
-          />
+        <div
+          className=" gradient-bg flex items-center justify-center cursor-pointer py-2 rounded-[10px] px-10 gap-3"
+          onClick={handleNavigate}
+        >
+          <IoAddCircleOutline className="w-6 h-6" />
+          <button className="bg-transparenttext-[24px]">Add</button>
         </div>
       </div>
       <div>

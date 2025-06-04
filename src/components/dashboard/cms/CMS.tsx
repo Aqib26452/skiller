@@ -13,7 +13,7 @@ import GoalKeepers from "../../../app/dashboard/CMS/goalkeeper/goalkeeper";
 import { IoChevronForward } from "react-icons/io5";
 import "../../../app/style/table.css";
 
-const columns = [
+const columns = (router: any) => [
   {
     title: "Name",
     dataIndex: "name",
@@ -38,8 +38,13 @@ const columns = [
     title: "Action",
     key: "action",
     render: () => (
-      <span className="text-blue-400 cursor-pointer">
-        <EyeOutlined /> View
+      <span
+        className="cursor-pointer text-blue-400"
+        onClick={() => {
+          router.push("/dashboard/CMS/user-details");
+        }}
+      >
+        View
       </span>
     ),
   },
@@ -100,7 +105,7 @@ export default function CMS() {
   const ActiveComponent = componentsMap[activeTab];
 
   return (
-    <div className="min-h-[calc(100vh-120px)]  text-white p-6">
+    <div className="min-h-[calc(100vh-120px)]  text-white sm:p-6">
       <div className="flex items-center gap-2 text-[24px] font-semibold">
         <IoMdArrowRoundBack
           className="text-[30px] "
@@ -132,14 +137,14 @@ export default function CMS() {
 
       <div
         onClick={() => router.push("/dashboard/CMS/cms-screen2")}
-        className="flex justify-between items-center px-12 h-[64px] bg-[#1C1F3E] rounded-[10px] mt-10 cursor-pointer"
+        className="flex justify-between items-center sm:px-12 px-3 h-[64px] bg-[#1C1F3E] rounded-[10px] mt-10 cursor-pointer"
       >
         <h1 className="text-[18px] font-semibold">Fundamental Core Skills</h1>
         <IoChevronForward color="white" />
       </div>
       <div
         onClick={() => router.push("/dashboard/CMS/cms-screen2")}
-        className="flex justify-between items-center sm:px-12 h-[64px] bg-[#1C1F3E] rounded-[10px] mt-10 cursor-pointer"
+        className="flex justify-between items-center sm:px-12 px-3  h-[64px] bg-[#1C1F3E] rounded-[10px] mt-10 cursor-pointer"
       >
         <h1 className="text-[18px] font-semibold">
           {" "}
@@ -151,7 +156,7 @@ export default function CMS() {
       <h2 className="text-lg font-semibold mt-10 mb-7">Subscribers</h2>
       <div className="responsive-scroll">
         <CustomTable
-          columns={columns}
+          columns={columns(router)}
           data={data}
           className="custom-ant-table "
         />
