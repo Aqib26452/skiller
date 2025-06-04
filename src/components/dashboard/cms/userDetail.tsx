@@ -79,9 +79,7 @@ export default function UserDetails() {
         Player Detail
       </div>
 
-      <p className="mt-2 text-sm text-gray-400">User ID: {userId}</p>
-
-      <div className="mt-6 flex w-full justify-around px-10">
+      <div className="mt-6 flex w-full md:flex-row flex-col justify-around md:px-10  gap-8">
         {/* Profile Image Section */}
         <div className="flex flex-col items-center">
           <div className="relative w-[115px] h-[115px]">
@@ -114,7 +112,7 @@ export default function UserDetails() {
 
         {/* Form Section */}
         <div className="mt-6 max-w-[1100px] w-full">
-          <div className="flex gap-20">
+          <div className="flex sm:flex-row flex-col md:gap-20 sm:gap-10 gap-5">
             <Input
               label="First Name"
               type="text"
@@ -142,12 +140,14 @@ export default function UserDetails() {
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter email"
-            className="w-full mt-10"
+            className="w-full md:mt-10 mt-4"
           />
 
-          <h2 className="text-[24px] mt-10 font-bold">Skills</h2>
+          <h2 className="text-[24px] md:mt-10 mt-4 font-bold sm:text-left text-center">
+            Skills
+          </h2>
 
-          <div className="flex mt-10 gap-20">
+          <div className="flex sm:flex-row flex-col md:gap-20 sm:gap-10 gap-5">
             <Input
               label="Skills"
               type="text"
@@ -168,9 +168,9 @@ export default function UserDetails() {
             />
           </div>
 
-          <div className="mt-20 flex justify-around">
+          <div className="md:mt-20 mt-10 flex justify-around">
             <div
-              className="flex items-center gap-2 text-[20px] text-red-500 w-[209px] h-[50px] border border-red-500 rounded-[10px] justify-center cursor-pointer"
+              className="flex items-center gap-2 text-[20px] text-red-500 sm:w-[209px] sm:px-0 px-5 h-[50px] border border-red-500 rounded-[10px] justify-center cursor-pointer"
               onClick={openModal}
             >
               <RiDeleteBin6Line className="w-6 h-6" />
@@ -178,7 +178,7 @@ export default function UserDetails() {
             </div>
             <Button
               text="Save Changes"
-              className="text-white w-[209px] h-[50px] !rounded-[10px]"
+              className="text-white sm:w-[209px]  sm:px-0 px-5 h-[50px] !rounded-[10px]"
               onClick={() => router.push("/dashboard/CMS/cms-screen1")}
               showAlert={true}
               alertMessage="Changes saved!"
