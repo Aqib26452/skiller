@@ -27,6 +27,12 @@ const revenueData = [
   { month: "May", today: 18, overall: -8 },
   { month: "Jun", today: 12, overall: -10 },
   { month: "Jul", today: 10, overall: -11 },
+  { month: "July", today: 20, overall: -21 },
+  { month: "Aug", today: 15, overall: -11 },
+  { month: "Sep", today: 10, overall: -15 },
+  { month: "Oct", today: 15, overall: -11 },
+  { month: "Nov", today: 10, overall: -7 },
+  { month: "Dec", today: 15, overall: -15 },
 ];
 
 const totalIncomeData = [
@@ -36,7 +42,6 @@ const totalIncomeData = [
   { month: "Apr", value: 300 },
   { month: "May", value: 240 },
   { month: "Jun", value: 260 },
-  { month: "Jul", value: 240 },
 ];
 
 const dailyJoiningData = [
@@ -64,9 +69,21 @@ export default function Dashboard() {
       {/* Top Section */}
       <div className="flex flex-col lg:flex-row gap-4">
         <div className="flex-1 bg-[#151838] p-4 rounded-xl shadow-md">
-          <div className="flex  items-center mb-4 ml-10 gap-10">
-            <h2 className="text-lg ">Total Revenue</h2>
-            <span className="text-[#05AED6]">$450.6k</span>
+          <div className="flex justify-between items-center mb-4 ml-10 gap-10">
+            <div className="flex justify-between items-center mb-4  gap-10">
+              <h2 className="text-lg ">Total Revenue</h2>
+              <span className="text-[#05AED6]">$450.6k</span>
+            </div>
+            <select
+              name=""
+              id=""
+              className="bg-[#4D5068] px-2 py-[2px] rounded-[8px] mr-10"
+            >
+              <option value="">2025</option>
+              <option value="">2024</option>
+              <option value="">2023</option>
+              <option value="">2022</option>
+            </select>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={revenueData}>
@@ -131,9 +148,12 @@ export default function Dashboard() {
           </div>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={totalIncomeData}>
-              <XAxis dataKey="month" tick={{ fill: "#ffffff" }} />
-              {/* <YAxis tick={{ fill: "#ffffff" }} /> */}
-              <Tooltip />
+              <XAxis
+                dataKey="month"
+                tick={{ fill: "#ffffff" }}
+                axisLine={false}
+              />
+              {/* <YAxis tick={{ fill: "#ffffff" }} /> */} <Tooltip />
               <Line
                 type="monotone"
                 dataKey="value"

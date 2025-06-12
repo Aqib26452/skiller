@@ -1,11 +1,11 @@
-import React, { ReactNode } from "react";
+import Navbar from "@/components/dashboardLayout/navbar";
 
-type CmsLayoutProps = {
-  children: ReactNode;
-};
+export default function CmsLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      {/* Regular navbar for non-admin */}
 
-const CmsLayout = ({ children }: CmsLayoutProps) => {
-  return <div>{children}</div>;
-};
-
-export default CmsLayout;
+      <main className="px-5 py-4">{children}</main>
+    </>
+  );
+}

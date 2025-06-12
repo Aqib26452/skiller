@@ -1,11 +1,10 @@
-import DashboardFirst from "@/components/dashboard/dashboardFirst";
+import Dashboard from "@/components/dashboard/dashboardFirst";
+import DashboardLayout from "../layout";
 
-const Page = () => {
+export default function AdminPage() {
   return (
     <>
-      <DashboardFirst />
+      <Dashboard />
     </>
   );
-};
-
-export default Page;
+}

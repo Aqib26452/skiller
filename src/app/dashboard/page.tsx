@@ -1,13 +1,11 @@
-import DashboardFirst from "@/components/dashboard/dashboardFirst";
-import React from "react";
+// app/admin/page.tsx
 
-const Page = () => {
+import Dashboard from "@/components/dashboard/dashboardFirst";
+
+export default function Page({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      {" "}
-      <DashboardFirst />
-    </>
+    <main className="px-5 py-4">
+      <Dashboard />
+    </main>
   );
-};
-
-export default Page;
+}
