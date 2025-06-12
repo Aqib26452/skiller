@@ -1,5 +1,3 @@
-// app/admin/page.tsx
-
 import Dashboard from "@/components/dashboard/dashboardFirst";
 
 export default function Page({ children }: { children: React.ReactNode }) {
